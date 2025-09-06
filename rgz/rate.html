@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор валют</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <link rel="icon" href="1.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Основные переменные */
+        :root {
+            --blue: #005baa;
+            --dark-blue: #003d7a;
+            --yellow: #ffd200;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --gray: #e0e0e0;
+            --dark-gray: #333333;
+            --text-gray: #666666;
+        }
+
+        /* Общие стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--light-gray);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-blue:hover {
+            background-color: var(--dark-blue);
+        }
+
+        .btn-yellow {
+            background-color: var(--yellow);
+            color: var(--dark-gray);
+        }
+
+        .btn-yellow:hover {
+            background-color: #e6c000;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--yellow);
+        }
+
+        /* Шапка */
+        .top-header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray);
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .top-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .top-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .top-links a:hover {
+            color: var(--blue);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+            margin-left: 30px;
+        }
+
+        .lang-switcher a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .lang-switcher a.active {
+            color: var(--blue);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .user-menu a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+
+        .user-menu a i {
+            color: var(--blue);
+        }
+
+        .phone-number {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 16px;
+            margin-left: 30px;
+        }
+
+        .main-header {
+            background-color: var(--white);
+            padding: 20px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .feedback-banner {
+            background-color: var(--light-gray);
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feedback-text {
+            font-size: 14px;
+        }
+
+        .feedback-btn {
+            background-color: var(--yellow);
+            color: var(--dark-gray);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .feedback-btn:hover {
+            background-color: #e6c000;
+        }
+
+        .bottom-header {
+            background-color: var(--blue);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .main-nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Контент калькулятора */
+        .calculator-section {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--gray);
+        }
+
+        .calculator-title {
+            font-size: 24px;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .rate-display {
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--blue);
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+        }
+
+        .calculator-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .input-group input {
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+
+        .chart-container {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--gray);
+        }
+
+        /* Футер */
+        .main-footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about {
+            color: #cccccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-column h3 {
+            color: var(--yellow);
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--yellow);
+        }
+
+        .footer-menu li {
+            margin-bottom: 10px;
+        }
+
+        .footer-menu a {
+            color: #cccccc;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-menu a:hover {
+            color: var(--white);
+        }
+
+        .footer-contacts p {
+            color: #cccccc;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .footer-contacts i {
+            color: var(--yellow);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444444;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            color: #999999;
+            font-size: 13px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-header-container {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .top-links {
+                order: 1;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .user-menu {
+                order: 2;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .user-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .phone-number {
+                margin-left: 0;
+                text-align: center;
+                width: 100%;
+            }
+            
+            .feedback-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .calculator-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя часть шапки -->
+    <div class="top-header">
+        <div class="top-header-container">
+            <div class="top-links">
+                <a href="#">Клиентам</a>
+                <a href="#">Акционерам и инвесторам</a>
+                <a href="#">Закупки</a>
+                
+                <div class="lang-switcher">
+                    <a href="#" class="active">RU</a>
+                    <a href="#">ENG</a>
+                </div>
+            </div>
+            
+            <div class="user-menu">
+                 <a href="index.html"><i class="fas fa-user"></i> Главное меню</a>
+                <a href="#"><i class="fas fa-user"></i> Ваш личный кабинет</a>
+                <a href="#"><i class="fas fa-envelope"></i> Интернет-приёмная</a>
+                <a href="#"><i class="fas fa-headset"></i> Светлая линия</a>
+                <span class="phone-number">800 220-0-220</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Основная часть шапки -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Россети Московский регион">
+            </div>
+            
+            <div class="feedback-banner">
+                <div class="feedback-text">
+                    Нам важно Ваше мнение, чтобы меняться к лучшему<br>
+                    пройдите опрос по качеству услуг компании
+                </div>
+                <button class="feedback-btn">Пройти опрос</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Нижняя навигационная часть -->
+    <div class="bottom-header">
+        <div class="nav-container">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">О компании</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <section class="calculator-section">
+        <div class="container">
+            <h2 class="section-title">Калькулятор валют (Туркменский манат - TMT)</h2>
+            
+            <div class="calculator-container">
+                <div class="rate-display" id="rateDisplay"></div>
+                
+                <div class="calculator-form">
+                    <div class="input-group">
+                        <label for="rub">Рубли (RUB):</label>
+                        <input type="number" id="rub" placeholder="Введите сумму в рублях">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="foreign">Манаты (TMT):</label>
+                        <input type="number" id="foreign" placeholder="Введите сумму в манатах">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="calculator-title">Курс Туркменского маната (TMT) за последние 30 дней</h3>
+                    <canvas id="tmtChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="Россети Московский регион">
+                    </div>
+                    <p class="footer-about">
+                        Публичное акционерное общество «Россети Московский регион» - крупнейшая электросетевая компания Московского региона.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h3>Компания</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Руководство</a></li>
+                        <li><a href="#">Структура</a></li>
+                        <li><a href="#">Документы</a></li>
+                        <li><a href="#">Закупки</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Потребителям</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#">Технологическое присоединение</a></li>
+                        <li><a href="#">Личный кабинет</a></li>
+                        <li><a href="#">Тарифы</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-contacts">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-phone-alt"></i> <strong>8 800 700 40 70</strong><br>Бесплатный call-центр</p>
+                    <p><i class="fas fa-envelope"></i> <strong>info@moesk.ru</strong><br>Электронная почта</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 141014, Московская область,<br>г. Мытищи, ул. Колпакова, д. 3</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 ПАО «Россети Московский регион». Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let tmtRate = 0;
+        async function fetchRate() {
+            const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');      
+            const data = await res.json();
+            const tmtData = data.Valute.TMT;
+            tmtRate = tmtData.Value / tmtData.Nominal;
+            document.getElementById('rateDisplay').textContent = `Актуальный курс: 1 TMT = ${tmtRate.toFixed(2)} RUB`;
+            setupConversion();
+            loadHistory();
+        }
+
+        function setupConversion() {
+            const rubInput = document.getElementById('rub');
+            const foreignInput = document.getElementById('foreign');
+            rubInput.oninput = () => {
+                foreignInput.value = (rubInput.value / tmtRate).toFixed(2);
+            };
+            foreignInput.oninput = () => {
+                rubInput.value = (foreignInput.value * tmtRate).toFixed(2);
+            };
+        }
+
+        async function loadHistory() {
+            const endDate = new Date();
+            const dates = [];
+            const rates = [];
+            for (let i = 30; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(endDate.getDate() - i);
+                const y = date.getFullYear();
+                const m = String(date.getMonth()+1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                const url = `https://www.cbr-xml-daily.ru/archive/${y}/${m}/${d}/daily_json.js`;    
+                try {
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.Valute && data.Valute.TMT) {
+                            const valuePerUnit = data.Valute.TMT.Value / data.Valute.TMT.Nominal;
+                            dates.push(`${d}.${m}.${y}`);
+                            rates.push(valuePerUnit);
+                        }
+                    }
+                } catch (e) {
+                    console.warn(`Данные за ${d}.${m}.${y} недоступны.`);
+                }
+            }
+
+            drawChart(dates, rates);
+        }
+
+        function drawChart(labels, data) {
+            const ctx = document.getElementById('tmtChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Курс TMT к RUB (на 1 единицу)',
+                        data: data.map(v => v.toFixed(4)),
+                        backgroundColor: 'rgba(0, 91, 170, 0.8)',
+                        borderColor: 'rgba(0, 59, 122, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: Math.min(...data) * 0.95,
+                            max: Math.max(...data) * 1.05,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                }
+            });
+        }
+        fetchRate();
+    </script>
+</body>
+</html>

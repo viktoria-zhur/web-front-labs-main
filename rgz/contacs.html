@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты Россети Московский регион</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <link rel="icon" href="1.png">
+    <style>
+        /* Основные переменные */
+        :root {
+            --blue: #005baa;
+            --dark-blue: #003d7a;
+            --yellow: #ffd200;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --gray: #e0e0e0;
+            --dark-gray: #333333;
+            --text-gray: #666666;
+        }
+
+        /* Общие стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--light-gray);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-blue:hover {
+            background-color: var(--dark-blue);
+        }
+
+        .btn-yellow {
+            background-color: var(--yellow);
+            color: var(--dark-gray);
+        }
+
+        .btn-yellow:hover {
+            background-color: #e6c000;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--yellow);
+        }
+
+        /* Шапка */
+        .top-header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray);
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .top-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .top-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .top-links a:hover {
+            color: var(--blue);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+            margin-left: 30px;
+        }
+
+        .lang-switcher a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .lang-switcher a.active {
+            color: var(--blue);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .user-menu a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+
+        .user-menu a i {
+            color: var(--blue);
+        }
+
+        .phone-number {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 16px;
+            margin-left: 30px;
+        }
+
+        .main-header {
+            background-color: var(--white);
+            padding: 20px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .feedback-banner {
+            background-color: var(--light-gray);
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feedback-text {
+            font-size: 14px;
+        }
+
+        .feedback-btn {
+            background-color: var(--yellow);
+            color: var(--dark-gray);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .feedback-btn:hover {
+            background-color: #e6c000;
+        }
+
+        .bottom-header {
+            background-color: var(--blue);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .main-nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Контент страницы */
+        .contacts-section {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .contacts-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contacts-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact-block {
+            margin-bottom: 40px;
+        }
+
+        .contact-block h2 {
+            color: var(--blue);
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        .contact-block h3 {
+            color: var(--dark-blue);
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        .contact-block p, .contact-block li {
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+
+        .contact-block a {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .contact-block a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-phone {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--blue);
+            margin: 15px 0;
+        }
+
+        /* Стили для карты */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .map-address {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .map-address i {
+            color: var(--blue);
+            margin-right: 5px;
+        }
+
+        /* Футер */
+        .main-footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about {
+            color: #cccccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-column h3 {
+            color: var(--yellow);
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--yellow);
+        }
+
+        .footer-menu li {
+            margin-bottom: 10px;
+        }
+
+        .footer-menu a {
+            color: #cccccc;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-menu a:hover {
+            color: var(--white);
+        }
+
+        .footer-contacts p {
+            color: #cccccc;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .footer-contacts i {
+            color: var(--yellow);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444444;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            color: #999999;
+            font-size: 13px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-header-container {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .top-links {
+                order: 1;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .user-menu {
+                order: 2;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .user-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .phone-number {
+                margin-left: 0;
+                text-align: center;
+                width: 100%;
+            }
+            
+            .feedback-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя часть шапки -->
+    <div class="top-header">
+        <div class="top-header-container">
+            <div class="top-links">
+                <a href="#">Клиентам</a>
+                <a href="#">Акционерам и инвесторам</a>
+                <a href="#">Закупки</a>
+                
+                <div class="lang-switcher">
+                    <a href="#" class="active">RU</a>
+                    <a href="#">ENG</a>
+                </div>
+            </div>
+            
+            <div class="user-menu">
+                 <a href="index.html"><i class="fas fa-user"></i> Главное меню</a>
+                <a href="#"><i class="fas fa-user"></i> Ваш личный кабинет</a>
+                <a href="#"><i class="fas fa-envelope"></i> Интернет-приёмная</a>
+                <a href="#"><i class="fas fa-headset"></i> Светлая линия</a>
+                <span class="phone-number">800 220-0-220</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Основная часть шапки -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Россети Московский регион">
+            </div>
+            
+            <div class="feedback-banner">
+                <div class="feedback-text">
+                    Нам важно Ваше мнение, чтобы меняться к лучшему<br>
+                    пройдите опрос по качеству услуг компании
+                </div>
+                <button class="feedback-btn">Пройти опрос</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Нижняя навигационная часть -->
+    <div class="bottom-header">
+        <div class="nav-container">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">О компании</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Основное содержимое страницы -->
+    <section class="contacts-section">
+        <div class="container">
+            <div class="contacts-container">
+                <h1 class="contacts-title">Контакты</h1>
+                
+                <div class="contact-block">
+                    <h2>8 800 220-0-220</h2>
+                    <p>(единый контактный центр ПАО «Россети Московский регион»)</p>
+                    
+                    <h2>220</h2>
+                    <p>(короткий номер с Вашего мобильного телефона)</p>
+                </div>
+                
+                <div class="contact-block">
+                    <h2>Вакансии</h2>
+                    <p>Резюме можно направить на <a href="mailto:rabota@rossetimr.ru">rabota@rossetimr.ru</a></p>
+                </div>
+                
+                <div class="contact-block">
+                    <h2>Адреса и время работы клиентских офисов</h2>
+                    
+                    <h3>Юридический адрес</h3>
+                    <ul>
+                        <li>для письменных и почтовых обращений через почтовый ящик:<br>
+                        115114, г. Москва, 2-й Павелецкий пр., д. 3, стр. 2</li>
+                        <li>письма нарочным под отметку принимают клиентские офисы компании</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-block">
+                    <h3>Приемная «Россети Московский регион»</h3>
+                    <p class="contact-phone">+7 (495) 662-40-70<br>
+                    +7 (495) 363-40-70</p>
+                    <p><a href="mailto:client@rossetimr.ru">client@rossetimr.ru</a></p>
+                    
+                    <h3>Официальный сайт Компании</h3>
+                    <p><a href="https://rossetimr.ru">rossetimr.ru</a></p>
+                    
+                    <h3>Справки по письмам</h3>
+                    <p class="contact-phone">+7 (495) 662-40-70<br>
+                    +7 (495) 363-40-70</p>
+                    
+                    <h3>Горячая антикоррупционная линия</h3>
+                    <p class="contact-phone">+7 (499) 951-06-49</p>
+                    <p><a href="mailto:td@rossetimr.ru">td@rossetimr.ru</a></p>
+                </div>
+                
+                <div class="contact-block">
+                    <h2>Реестродержатель</h2>
+                    <p>Акционерное общество<br>
+                    «Регистраторское общество «СТАТУС»<br>
+                    (АО «СТАТУС»)<br>
+                    109052, г. Москва, ул. Новохохловская, д. 23, стр. 1<br>
+                    ИНН 7707179242<br>
+                    ОГРН 1027700003924<br>
+                    +7 (495) 280-04-87<br>
+                    <a href="mailto:office@rostatus.ru">office@rostatus.ru</a></p>
+                    
+                    <p>АО «СТАТУС» осуществляет ведение реестра владельцев ценных бумаг ПАО «Россети Московский регион» с 01.02.2007.<br>
+                    Лицензия профессионального участника рынка ценных бумаг на осуществление деятельности по ведению реестра владельцев ценных бумаг № 10-000-1-00304 от 12.03.04 без ограничения срока действия, выдана ФКЦБ России</p>
+                </div>
+                
+                <div class="contact-block">
+                    <h2>Дополнительные услуги</h2>
+                    <p><a href="#">Карточка учета ПАО «Россети Московский регион»pdf</a></p>
+                </div>
+                
+                <div class="contact-block">
+                    <h2>Филиалы</h2>
+                    <h3>Исполнительный аппарат</h3>
+                    <h3>Северные электрические сети</h3>
+                    <h3>Южные электрические сети</h3>
+                    <h3>Восточные электрические сети</h3>
+                    <h3>Западные электрические сети</h3>
+                    <h3>Новая Москва</h3>
+                    <h3>Московские кабельные сети</h3>
+                    <h3>Московские высоковольтные сети</h3>
+                    <h3>Энергоучет</h3>
+                </div>
+                
+                <div class="contact-block">
+                    <h2>Дочерние общества</h2>
+                    <h3>АО «Энергоцентр»</h3>
+                    <h3>Акционерное общество «МОЭСК – Инжиниринг»</h3>
+                    <h3>АО «Завод РЭТО»</h3>
+                    
+                    <div class="map-container" id="map"></div>
+                    <p class="map-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Адрес: г. Москва, ул. Примерная, д. 1
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="Россети Московский регион">
+                    </div>
+                    <p class="footer-about">
+                        Публичное акционерное общество «Россети Московский регион» - крупнейшая электросетевая компания Московского региона.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h3>Компания</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Руководство</a></li>
+                        <li><a href="#">Структура</a></li>
+                        <li><a href="#">Документы</a></li>
+                        <li><a href="#">Закупки</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Потребителям</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#">Технологическое присоединение</a></li>
+                        <li><a href="#">Личный кабинет</a></li>
+                        <li><a href="#">Тарифы</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-contacts">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-phone-alt"></i> <strong>8 800 220-0-220</strong><br>Бесплатный call-центр</p>
+                    <p><i class="fas fa-envelope"></i> <strong>client@rossetimr.ru</strong><br>Электронная почта</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 115114, г. Москва,<br>2-й Павелецкий пр., д. 3, стр. 2</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Мы против коррупции | Закупки | Вакансии | Карта сайта | Контакты</p>
+                <p>© 2025 ПАО «Россети Московский регион». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+   <!-- Яндекс.Карты -->
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_api_ключ&lang=ru_RU" type="text/javascript"></script>
+<script type="text/javascript">
+    ymaps.ready(init);
+    
+    function init() {
+        var myMap = new ymaps.Map("map", {
+            center: [55.713075, 37.645690], // Координаты завода РЭТО
+            zoom: 16
+        });
+        
+        var myPlacemark = new ymaps.Placemark([55.713075, 37.645690], {
+            hintContent: 'АО «Завод РЭТО»',
+            balloonContent: 'АО «Завод РЭТО»<br>Адрес: г. Москва, 2-й Павелецкий проезд, д. 3, стр. 2'
+        }, {
+            iconLayout: 'default#image',
+            iconImageHref: 'https://cdn.jsdelivr.net/gh/pointhi/leaflet-color-markers@master/img/marker-icon-2x-red.png',
+            iconImageSize: [30, 42],
+            iconImageOffset: [-15, -42]
+        });
+        
+        myMap.geoObjects.add(myPlacemark);
+        myMap.controls.add('zoomControl');
+        myMap.behaviors.disable('scrollZoom');
+        
+        // Открываем балун при загрузке
+        myPlacemark.balloon.open();
+    }
+</script>
+</body>
+</html>
